@@ -1210,7 +1210,7 @@ export class Package {
 					if (!zipRes.ok) throw new Error(`HTTP ${zipRes.status}`);
 					const file = await zipRes.blob();
 					const AstralZip = await waitAstralZipConstructor();
-					let json: GroupJson;
+					let json: GroupJson = undefined as any;
 
 					// 几何数据数组
 					let geometries: Array<any> = [];

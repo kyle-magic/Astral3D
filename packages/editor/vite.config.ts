@@ -25,6 +25,8 @@ export default defineConfig(async ({mode, command}) => {
     } = viteEnv;
 
     const isBuild = command === 'build';
+    // 临时：默认禁用 mkcert 以 HTTP 启动；设置环境变量 VITE_DEV_HTTPS=true 可恢复原有 HTTPS 配置
+    const enableHttps = process.env.VITE_DEV_HTTPS === 'true';
     const plugins = await createPlugins({
         isBuild,
         root,
@@ -84,8 +86,8 @@ export default defineConfig(async ({mode, command}) => {
             Components({
                 resolvers: [NaiveUiResolver()]
             }),
-            // 本地开发https证书
-            mkcert(),
+            // 本地开发https证书（临时默认禁用，见 enableHttps）
+            ...(enableHttps ? [mkcert()] : []),
             viteStaticCopy({
                 targets: [
                     { src: 'node_modules/@astral3d/engine/dist/libs/*', dest: 'assets/libs' }

@@ -1,3 +1,6 @@
+
+
+
 # <img src="https://editor.astraljs.com/static/images/logo/logo.png" width="30" height="30"> Astral 3D Editor
 
 🌍 简体中文 | [English](README.en.md)
@@ -13,6 +16,33 @@
   <img src="http://editor-doc.astraljs.com/images/home/thumbnailDark.png?t=20250518" width="800" alt="Editor City Preview">
   <img src="http://editor-doc.astraljs.com/images/home/industryDark.png?t=20250318" width="800" alt="Editor Preview">
 </div>
+
+## 启动命令
+- 后端 astral-service
+    - 端口 8080，接口前缀 /api
+    - 依赖 192.168.50.16 上的 MySQL（3306）和 Redis（16379）
+```
+## 启动
+cd /d D:\codespace\astral-service
+D:\codespace\jdk17\bin\java.exe -jar astral-web\target\astral-web.jar
+
+## 关闭
+  for /f "tokens=5" %a in ('netstat -ano ^| findstr ":8080 " ^| findstr LISTENING') do taskkill /F /PID %a
+
+```
+
+- 前端 Astral3D（端口 8090，/api 代理到 127.0.0.1:8080）
+    - 访问地址：http://localhost:8090
+```
+## 启动
+  cd /d D:\codespace\Astral3D
+  pnpm run editor:dev
+
+
+## 关闭
+  for /f "tokens=5" %a in ('netstat -ano ^| findstr ":8090 " ^| findstr LISTENING') do taskkill /F /PID %a
+```
+
 
 ## 💬 加入社区
 
